@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLAIMPROOF AI — Freight invoice review</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">CLAIMPROOF<span>AI</span></a><span class="tag">FREIGHT DOCUMENT REVIEW</span></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">DOCUMENT INTELLIGENCE</div>
+    <h1>Find invoice discrepancies<br><em>before you pay.</em></h1>
+    <p>Compare a freight invoice with its rate confirmation and surface items that deserve a closer look.</p>
+  </section>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <section class="panel">
+    <div class="panel-head"><div><div class="eyebrow">NEW REVIEW</div><h2>Upload two documents</h2></div><span class="step">01 / 02</span></div>
+    <form action="/review" method="post" enctype="multipart/form-data">
+      <label class="upload"><span class="num">01</span><span><b>Freight invoice</b><small>The bill you want to check</small></span><input type="file" name="invoice" accept=".pdf,.docx,.txt" required></label>
+      <label class="upload"><span class="num">02</span><span><b>Rate confirmation / quote</b><small>The agreed rate or pricing document</small></span><input type="file" name="agreement" accept=".pdf,.docx,.txt" required></label>
+      <p class="hint">PDF, DOCX or TXT · 12 MB maximum per file · Scanned PDFs are not supported yet.</p>
+      <button type="submit">Analyze documents <span>→</span></button>
+    </form>
+  </section>
+  <section class="trust"><b>Human review required</b><span>CLAIMPROOF AI flags possible discrepancies. It does not make payment decisions or determine fraud.</span></section>
+  {% if reviews %}
+  <section class="history"><div class="panel-head"><div><div class="eyebrow">WORKSPACE</div><h2>Recent reviews</h2></div></div>
+    {% for r in reviews %}<div class="review-row"><div><b>#{{ r["id"] }}</b><small>{{ r["invoice_name"] }} · {{ r["agreement_name"] }}</small></div><span>{{ r["status"] }}</span></div>{% endfor %}
+  </section>{% endif %}
+</main>
+<footer>CLAIMPROOF AI <span>EARLY ACCESS PROTOTYPE · 0.1</span></footer>
+</body></html>

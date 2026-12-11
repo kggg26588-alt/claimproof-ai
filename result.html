@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review {{ review_id }} — CLAIMPROOF AI</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><a class="brand" href="/">CLAIMPROOF<span>AI</span></a><span class="tag">REVIEW REPORT</span></header>
+<main class="wrap">
+  <div class="eyebrow">REVIEW #{{ review_id }}</div><h1 class="result-title">Review <em>findings</em></h1>
+  <p class="muted">{{ invoice_name }} compared with {{ agreement_name }}</p>
+  <div class="notice">Preliminary automated review. Confirm every finding against the original documents before taking action.</div>
+  {% for f in findings %}
+  <article class="finding">
+    <div class="finding-top"><span class="level {{ f.level }}">{{ f.level|upper }}</span><h2>{{ f.title }}</h2></div>
+    <p>{{ f.detail }}</p>
+    <div class="evidence"><div><small>INVOICE EVIDENCE</small><p>{{ f.invoice_evidence }}</p></div><div><small>AGREEMENT EVIDENCE</small><p>{{ f.agreement_evidence }}</p></div></div>
+  </article>
+  {% endfor %}
+  <a class="back" href="/">← Start another review</a>
+</main><footer>CLAIMPROOF AI <span>EARLY ACCESS PROTOTYPE · 0.1</span></footer>
+</body></html>
